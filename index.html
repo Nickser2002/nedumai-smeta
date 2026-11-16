@@ -376,7 +376,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   // addons — доп. услуги, спрятаны под кнопкой. h — за единицу; qty — услуги, которые берут несколько раз
   const SERVICES = [
     {
-      id: 'site', num: '01', title: 'Лендинг', short: 'лендинг', weeks: 2, rev: '2 итерации правок на этап', cols: ['Дизайн и тексты', 'Разработка'],
+      id: 'site', num: '01', title: 'Лендинг', short: 'лендинг', weeks: 1, rev: '2 итерации правок на этап', cols: ['Дизайн и тексты', 'Разработка'],
       lead: 'Сайт-вход в продукт: рассказывает о потоке медитаций и ведёт человека в чат потока и мини-приложение в Max. Делаем в готовом стиле приложения.',
       core: [
         { name: 'Структура и тексты', why: 'Созвон с командой «Недумай», структура лендинга до 10 блоков и тексты для каждого блока. Согласуем с вами до начала дизайна.', role: 'Арт-директор', h: [5, 0] },
@@ -412,8 +412,8 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   const pickedOf = (s, v) => s.extras.filter(a => v[a.id] > 0);
   const pickName = (a, v) => a.name + (a.qty ? ` (${a.qty.label(v[a.id])})` : '');
   const hoursSvc = (s, v) => addH(s.coreH, extrasH(s, v));
-  const weeksOf = (s, v) => { const h = hoursSvc(s, v); return Math.max(s.weeks, Math.ceil((h[0] + h[1]) / WEEK_H) + 1); };
-  const baseWeeks = s => Math.max(s.weeks, Math.ceil((s.coreH[0] + s.coreH[1]) / WEEK_H) + 1);
+  const weeksOf = (s, v) => { const h = hoursSvc(s, v); return Math.max(s.weeks, Math.ceil((h[0] + h[1]) / WEEK_H)); };
+  const baseWeeks = s => Math.max(s.weeks, Math.ceil((s.coreH[0] + s.coreH[1]) / WEEK_H));
   const plusWeeks = n => '+' + n + ' ' + plural(n, ['неделя', 'недели', 'недель']);
   const sameRate = RATES.d === RATES.dev;
   const rateText = sameRate ? rub(RATES.d) + '/ч' : 'дизайн ' + rub(RATES.d) + '/ч, разработка ' + rub(RATES.dev) + '/ч';
