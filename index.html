@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
-<title>Смета лендинга «Недумай»</title>
-<meta name="description" content="Лендинг под ключ для «Недумай»: фиксированная цена, состав работ и дополнительные услуги. Студия Flower, flowerteam.ru">
+<title>Смета «Недумай» — лендинг и Telegram</title>
+<meta name="description" content="Смета следующего спринта для «Недумай»: лендинг, перенос мини-приложения в Telegram и встроенная запись таймлапса. Студия Flower, flowerteam.ru">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Смета лендинга «Недумай»">
-<meta property="og:description" content="Лендинг под ключ для «Недумай»: фиксированная цена, состав работ и дополнительные услуги. Студия Flower, flowerteam.ru">
+<meta property="og:title" content="Смета «Недумай» — лендинг и Telegram">
+<meta property="og:description" content="Интерактивная смета для «Недумай»: лендинг (24 000 ₽), перенос в Telegram (10 000 ₽) и запись таймлапса внутри Telegram (20 000 ₽). Студия Flower, flowerteam.ru">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Crect width='29' height='29' rx='6' fill='%23000'/%3E%3Cpath fill='%23FFBB00' d='M25.43 14.01l2.6 2.6h-9.69l-2.6-2.6h9.69zM9.69 11.42l2.6 2.6H2.6L0 11.42h9.69zM14.01 25.43l-2.59 2.6v-9.69l2.59-2.6v9.69zM16.61 9.69l-2.6 2.59V2.6L16.61 0v9.69zM20.24 12.28h-3.63l6.92-6.92h3.63l-6.92 6.92zM15.74 20.42v-3.81l6.92 6.92v3.63l-6.92-6.74zM5.36 4.67V1.04l6.92 6.93v3.45L5.36 4.67zM7.79 15.74h3.63l-6.78 6.93H1.04l6.75-6.93zM12.28 14.01l1.73-1.73 1.73 1.73-1.73 1.73-1.73-1.73z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -282,10 +282,10 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   </header>
 
   <section class="hero">
-    <div class="hero-meta">2026 · смета для команды «Недумай»</div>
-    <h1>Лендинг для «Недумай»</h1>
+    <div class="hero-meta">2026 · смета следующего спринта для команды «Недумай»</div>
+    <h1>Лендинг и Telegram для «Недумай»</h1>
     <div class="bracket">[ смета от <a href="https://flowerteam.ru" target="_blank" rel="noopener">flowerteam.ru</a> ]</div>
-    <p>Быстрый лендинг в стиле приложения за 1–2 рабочих дня: структура и тексты из готовых материалов, дизайн, вёрстка и запуск. Цена фиксированная. Если понадобится что-то сверх базы, добавьте это в дополнительных услугах.</p>
+    <p>Три отдельных блока следующего этапа: простой лендинг-вход в продукт, перенос готового мини-приложения в Telegram и запись таймлапса прямо внутри приложения в Telegram. У каждого блока фиксированная цена — отключайте и включайте любой блок переключателем, итог пересчитается сразу.</p>
     <div class="rates" id="rates"></div>
     <p class="hero-rec" id="hero-rec"></p>
   </section>
@@ -305,7 +305,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
       </dl>
       <div class="actions">
         <button type="button" class="btn btn-primary" data-copy>Скопировать выбор</button>
-        <button type="button" class="btn btn-ghost" data-reset>Убрать доп. услуги</button>
+        <button type="button" class="btn btn-ghost" data-reset>Вернуть базовый состав</button>
       </div>
       <p class="status" role="status" aria-live="polite" data-status></p>
     </aside>
@@ -323,7 +323,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     <div class="cards" data-cards></div>
     <div class="actions">
       <button type="button" class="btn btn-primary" data-copy>Скопировать выбор</button>
-      <button type="button" class="btn btn-ghost" data-reset>Убрать доп. услуги</button>
+      <button type="button" class="btn btn-ghost" data-reset>Вернуть базовый состав</button>
     </div>
     <p class="status" role="status" aria-live="polite" data-status></p>
     <textarea class="copy-fallback" id="copy-fallback" readonly hidden aria-label="Текст сметы для ручного копирования"></textarea>
@@ -354,15 +354,15 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
 (() => {
   const RATES = { d: 2000, dev: 2000 }; // ₽ в час: дизайн и разработка
   const WEEK_H = 8;                     // рабочих часов в день на проект
-  const DISCOUNT = 0;                   // скидки нет: в смете одна услуга
-  const KEY = 'nedumai-landing-smeta-v1';
+  const DISCOUNT = 0;                   // каждый блок с фиксированной ценой без наценки
+  const KEY = 'nedumai-sprint2-smeta-v1';
 
   const nf = new Intl.NumberFormat('ru-RU');
   const rub = n => nf.format(Math.round(n)).replace(/\s/g, '\u00a0') + '\u00a0₽';
   const plural = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return f[2]; if (b === 1) return f[0]; if (b >= 2 && b <= 4) return f[1]; return f[2]; };
   const hrs = n => n + ' ч';
   const hoursWord = n => n + ' ' + plural(n, ['час', 'часа', 'часов']);
-  const weeksLabel = w => (w <= 2 ? '1–2 дня' : '≈ ' + w + ' ' + plural(w, ['рабочий день', 'рабочих дня', 'рабочих дней']));
+  const weeksLabel = w => (w <= 1 ? '1 рабочий день' : w === 2 ? '1–2 дня' : '≈ ' + w + ' ' + plural(w, ['рабочий день', 'рабочих дня', 'рабочих дней']));
   const stagesWord = n => n + ' ' + plural(n, ['этап', 'этапа', 'этапов']);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cost = h => h[0] * RATES.d + h[1] * RATES.dev;
@@ -376,13 +376,13 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   // addons — доп. услуги, спрятаны под кнопкой. h — за единицу; qty — услуги, которые берут несколько раз
   const SERVICES = [
     {
-      id: 'site', num: '01', title: 'Лендинг', short: 'лендинг', weeks: 2, rev: '1 раунд правок после сдачи', cols: ['Дизайн и тексты', 'Разработка'],
-      lead: 'Сайт-вход в продукт: рассказывает о потоке медитаций и ведёт человека в чат потока и мини-приложение в Max. Делаем быстро, в готовом стиле приложения и на основе уже готовых материалов.',
+      id: 'site', num: '01', title: 'Лендинг', short: 'лендинг', dative: 'лендингу', weeks: 2, rev: '1 раунд правок после сдачи', cols: ['Дизайн и тексты', 'Разработка'],
+      lead: 'Простой сайт-вход в продукт: коротко рассказывает о челлендже медитаций и ведёт человека в чат потока и мини-приложение в Max или Telegram. Делаем быстро, в готовом стиле приложения и на основе уже собранных материалов.',
       core: [
         { name: 'Структура и тексты', why: 'Структура до 10 блоков и тексты берём из приложения и материалов команды «Недумай». Новые тексты с нуля не пишем, отдельный этап согласования не нужен.', role: 'Арт-директор', h: [2, 0] },
-        { name: 'Дизайн', why: 'До 10 блоков в стиле приложения: палитра, шрифты, иллюстрации. Версии для компьютера и телефона. Без мудбордов, концепций и вариантов.', role: 'Дизайнер', h: [4, 0] },
-        { name: 'Разработка', why: 'Вёрстка по дизайну, адаптив под телефоны, планшеты и компьютеры, простые анимации появления блоков.', role: 'Разработчик', h: [0, 4] },
-        { name: 'Техническая настройка', why: 'Подключение домена и SSL-сертификата, кнопки входа в чат потока и мини-приложение в Max, Яндекс Метрика.', role: 'Разработчик', h: [0, 1] },
+        { name: 'Дизайн', why: 'До 10 блоков в стиле приложения: палитра, шрифты, иллюстрации. Версии для телефона и компьютера. Без мудбордов, концепций и вариантов.', role: 'Дизайнер', h: [4, 0] },
+        { name: 'Разработка', why: 'Вёрстка по дизайну, адаптив под телефоны, планшеты и компьютеры, аккуратные анимации появления блоков.', role: 'Разработчик', h: [0, 4] },
+        { name: 'Техническая настройка', why: 'Подключение домена и SSL-сертификата, кнопки входа в Max и Telegram, счётчик Яндекс Метрики по переходам.', role: 'Разработчик', h: [0, 1] },
         { name: 'Тестирование и запуск', why: 'Проверка на телефонах и компьютерах, исправление ошибок, публикация. Ошибки, найденные в первые 2 недели после запуска, исправляем бесплатно.', role: 'Разработчик', h: [0, 1] }
       ],
       addons: [
@@ -395,6 +395,27 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
           { id: 'l_support', name: 'Поддержка сайта', why: 'Правки, обновления и небольшие доработки по запросу после запуска.', role: 'Разработчик', qty: { max: 12, per: 'в месяц', label: n => n + ' ' + plural(n, ['месяц', 'месяца', 'месяцев']) }, rub: 5000, h: [0, 0] }
         ] }
       ]
+    },
+    {
+      id: 'tg_port', num: '02', title: 'Перенос в Telegram', short: 'перенос в Telegram', dative: 'переносу в Telegram', weeks: 1, rev: 'единая база и кабинет с Max', cols: ['Дизайн', 'Разработка'],
+      lead: 'Запуск нашего готового мини-приложения «Недумай» внутри Telegram на том же российском сервере и общей базе данных: все экраны практики, таймер, прогресс, рейтинг, библиотека и кабинет ведущего работают так же, как в Max.',
+      core: [
+        { name: 'Авторизация и Telegram WebApp SDK', why: 'Подключение моста Telegram Mini Apps параллельно с Max: криптографическая проверка подписи initData, подгрузка аватарок профиля, адаптация системных отступов и кнопок WebView.', role: 'Разработчик', h: [0, 2] },
+        { name: 'Бот в Telegram, пуши и репост в чат потока', why: 'Привязка Telegram-бота «Недумай»: запуск практики в 1 клик из закрепа группы, личные уведомления при ответе ведущего и публикация отчётов с видео в чат потока.', role: 'Разработчик', h: [0, 2] },
+        { name: 'Деплой на сервер и проверка на устройствах', why: 'Настройка окружения на нашем сервере в Москве, проверка сценариев в Telegram на iOS, Android и десктопе. Гарантия 2 недели на исправление технических ошибок.', role: 'Разработчик', h: [0, 1] }
+      ],
+      addons: []
+    },
+    {
+      id: 'tg_timelapse', num: '03', title: 'Запись таймлапса в Telegram', short: 'таймлапс в Telegram', dative: 'таймлапсу в Telegram', weeks: 2, rev: 'запись и сжатие прямо в приложении', cols: ['Дизайн', 'Разработка'],
+      lead: 'Встроенная съёмка таймлапса прямо внутри мини-приложения в Telegram: участнику больше не нужно выходить в камеру телефона и вручную искать видео в галерее — он ставит телефон, нажимает «Начать практику», а после сигнала готовый сжатый таймлапс уже ждёт на экране отчёта.',
+      core: [
+        { name: 'Экран камеры и сценарий записи', why: 'Дизайн превью фронтальной камеры перед стартом практики, аккуратного индикатора съёмки на экране таймера и запасного сценария загрузки из галереи, если доступ к камере закрыт.', role: 'Дизайнер', h: [2, 0] },
+        { name: 'Покадровая съёмка синхронно с таймером', why: 'Работа с фронтальной камерой внутри Telegram WebView, автоматический захват кадров на протяжении всей медитации, пауза/продолжение и защита экрана от засыпания (Wake Lock).', role: 'Разработчик', h: [0, 3] },
+        { name: 'Ускорение и сжатие видео на устройстве', why: 'Автоматическая сборка снятых кадров в компактный ускоренный видеоролик прямо на телефоне участника — ролик весит несколько мегабайт вместо 100+ МБ и улетает за секунды.', role: 'Разработчик', h: [0, 3] },
+        { name: 'Автоприкрепление к отчёту и тесты камер', why: 'Мгновенная подстановка записанного таймлапса на экран отчёта сразу после завершения таймера, проверка воспроизведения в кабинете ведущего и тесты на iPhone и Android.', role: 'Разработчик', h: [0, 2] }
+      ],
+      addons: []
     }
   ];
   SERVICES.forEach(s => {
@@ -448,20 +469,24 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   function serviceHTML(s) {
     const ch = s.coreH[0] + s.coreH[1];
     const extras = s.addons.map(g => `<div class="xgroup"><div class="group-head"><span class="group-title">${esc(g.title)}</span></div>${g.items.map(extraHTML).join('')}</div>`).join('');
+    const addonsBlock = s.extras.length ? `<div class="addons">
+          <button type="button" class="addons-toggle" aria-expanded="false" aria-controls="x-${s.id}" data-addons-toggle><span class="addons-plus">${PLUS}</span><span class="addons-text"><span class="addons-label">Добавить дополнительные услуги</span><span class="addons-hint" data-addons-hint></span></span>${CHEVRON}</button>
+          <p class="addons-picked" data-picked hidden></p>
+          <div class="addons-body" id="x-${s.id}" hidden>${extras}</div>
+        </div>` : '';
     const rateHead = r => `<small>${rub(r)}/ч</small>`;
+    const calcNote = s.extras.length
+      ? 'Сумма этапа равна часам, умноженным на ставку. Доп. услуги появляются в таблице, когда вы их добавляете.'
+      : 'Сумма каждого этапа равна часам работы, умноженным на ставку.';
     return `<section class="svc" id="svc-${s.id}" data-svc="${s.id}" aria-labelledby="h-${s.id}">
       <div class="svc-head"><div class="svc-title"><span class="num">${s.num} /</span><h2 id="h-${s.id}">${esc(s.title)}</h2></div>
       <div class="master"><span id="m-${s.id}">В смете</span><button type="button" class="switch" role="switch" aria-checked="true" data-service="${s.id}" aria-labelledby="m-${s.id} h-${s.id}"></button></div></div>
-      <p class="off-note" data-offnote hidden>Не входит в смету. Включите переключатель, чтобы вернуть.</p>
+      <p class="off-note" data-offnote hidden>Не входит в смету. Включите переключатель, чтобы вернуть блок.</p>
       <div class="svc-body">
         <p class="svc-lead">${esc(s.lead)}</p>
         <div class="price-box"><div class="price-main"><span class="price-label">Фиксированная цена</span><strong class="price-big">${rub(s.price)}</strong></div><span class="price-meta">${hoursWord(ch)} работы · ${weeksLabel(baseWeeks(s))} · ${esc(s.rev)}</span></div>
         <div class="group"><div class="group-head"><span class="group-title">Что входит</span><span class="group-hint">${stagesWord(s.core.length)} · ${hrs(ch)}</span></div><ol class="incs">${s.core.map(incHTML).join('')}</ol></div>
-        <div class="addons">
-          <button type="button" class="addons-toggle" aria-expanded="false" aria-controls="x-${s.id}" data-addons-toggle><span class="addons-plus">${PLUS}</span><span class="addons-text"><span class="addons-label">Добавить дополнительные услуги</span><span class="addons-hint" data-addons-hint></span></span>${CHEVRON}</button>
-          <p class="addons-picked" data-picked hidden></p>
-          <div class="addons-body" id="x-${s.id}" hidden>${extras}</div>
-        </div>
+        ${addonsBlock}
         <div class="svc-foot"><div><span class="svc-foot-label">Итого за ${esc(s.short)}</span><strong data-sub></strong></div><span class="svc-foot-meta" data-meta></span></div>
         <div class="calc">
           <button type="button" class="calc-toggle" aria-expanded="false" aria-controls="calc-${s.id}" data-calc-toggle>Расчёт по часам <span data-calc-hint></span>${CHEVRON}</button>
@@ -471,7 +496,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
               <tbody data-calc-body></tbody>
               <tfoot data-calc-foot></tfoot>
             </table></div>
-            <p class="calc-note">Сумма этапа равна часам, умноженным на ставку. Доп. услуги появляются в таблице, когда вы их добавляете.</p>
+            <p class="calc-note">${esc(calcNote)}</p>
           </div>
         </div>
       </div>
@@ -480,13 +505,13 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   const root = document.getElementById('services');
   root.innerHTML = SERVICES.map(serviceHTML).join('');
   document.getElementById('terms').innerHTML = [
-    `Лендинг стоит фиксированно за базовый состав. Он посчитан по часам: ${sameRate ? rub(RATES.d) + '/ч за дизайн, тексты и разработку' : rateText}.`,
-    'Срок 1–2 рабочих дня после предоплаты и получения материалов.',
-    'Структура и тексты берутся из приложения и материалов команды. Мудборды, концепции и варианты дизайна в цену не входят.',
-    'В цену входит 1 раунд правок после сдачи: одним списком, в течение 3 дней. Дальнейшие правки и новые блоки считаются по ставке.',
-    'Оплата: 50% предоплата, 50% после запуска.',
-    'Видео и фотографии для лендинга предоставляет команда «Недумай».',
-    'Домен и хостинг оплачиваются отдельно, по счетам провайдеров.'
+    `У каждого блока фиксированная цена за базовый состав. Она посчитана по часам: ${sameRate ? rub(RATES.d) + '/ч за дизайн, тексты и разработку' : rateText}. Любой блок можно убрать или вернуть переключателем.`,
+    'Сроки по блокам: лендинг — 1–2 рабочих дня, перенос в Telegram — 1 рабочий день, запись таймлапса в Telegram — 1–2 рабочих дня.',
+    'Структура, тексты и иллюстрации лендинга берутся из готового приложения и материалов команды «Недумай». Мудборды и варианты концепций в цену не входят.',
+    'Telegram-версия разворачивается на уже работающем сервере проекта в Москве с единой базой данных и общим кабинетом ведущего.',
+    'В цену входит 1 раунд правок после сдачи каждого блока (одним списком в течение 3 дней) и 2 недели бесплатного исправления технических ошибок после запуска.',
+    'Оплата: 50% предоплата по выбранным блокам, 50% после запуска.',
+    'Домен и сервер оплачиваются отдельно, по счетам провайдеров.'
   ].map(t => `<li>${BULLET}<span>${esc(t)}</span></li>`).join('');
 
   // ставка и цена комплекса в шапке
@@ -547,7 +572,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
       rows.push(`<tr class="st"><td>Итого: ${n}. ${esc(g.title)}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[0] + t[1]}</td><td>${rub(ts)}</td></tr>`);
     });
     const t = hoursSvc(s, v);
-    return { body: rows.join(''), foot: `<tr><th scope="row">Итого: ${esc(s.title.toLowerCase())}</th><td>${t[0]}</td><td>${t[1]}</td><td>${t[0] + t[1]}</td><td>${rub(s.price + extrasCost(s, v))}</td></tr>` };
+    return { body: rows.join(''), foot: `<tr><th scope="row">Итого: ${esc(s.short)}</th><td>${t[0]}</td><td>${t[1]}</td><td>${t[0] + t[1]}</td><td>${rub(s.price + extrasCost(s, v))}</td></tr>` };
   }
 
   function update(animate) {
@@ -575,15 +600,18 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
       }
       const picked = pickedOf(s, st.v), xp = extrasCost(s, st.v);
       const tg = sec.querySelector('[data-addons-toggle]');
-      tg.classList.toggle('has-picked', picked.length > 0);
       const xw = weeksOf(s, st.v) - baseWeeks(s);
-      sec.querySelector('[data-addons-hint]').textContent = picked.length ? `добавлено ${picked.length} · +${rub(xp)}${xw ? ' · ' + plusWeeks(xw) + ' к сроку' : ''}` : `${s.extras.length} на выбор`;
-      const pk = sec.querySelector('[data-picked]');
-      pk.textContent = picked.length ? 'Добавлено: ' + picked.map(a => pickName(a, st.v)).join(', ') : '';
-      pk.hidden = !picked.length || tg.getAttribute('aria-expanded') === 'true';
+      if (tg) {
+        tg.classList.toggle('has-picked', picked.length > 0);
+        sec.querySelector('[data-addons-hint]').textContent = picked.length ? `добавлено ${picked.length} · +${rub(xp)}${xw ? ' · ' + plusWeeks(xw) + ' к сроку' : ''}` : `${s.extras.length} на выбор`;
+        const pk = sec.querySelector('[data-picked]');
+        pk.textContent = picked.length ? 'Добавлено: ' + picked.map(a => pickName(a, st.v)).join(', ') : '';
+        pk.hidden = !picked.length || tg.getAttribute('aria-expanded') === 'true';
+      }
       setMoney(sec.querySelector('[data-sub]'), s.price + xp, animate);
       const sh = hoursSvc(s, st.v);
-      sec.querySelector('[data-meta]').textContent = `${hrs(sh[0] + sh[1])} · ${weeksLabel(weeksOf(s, st.v))}${xw ? ` (${plusWeeks(xw)} на доп. услуги)` : ''} · ${picked.length ? `база ${rub(s.price)} + доп. услуги ${rub(xp)}` : 'без доп. услуг'}`;
+      const extraTail = s.extras.length ? ` · ${picked.length ? `база ${rub(s.price)} + доп. услуги ${rub(xp)}` : 'без доп. услуг'}` : ' · фиксированная цена';
+      sec.querySelector('[data-meta]').textContent = `${hrs(sh[0] + sh[1])} · ${weeksLabel(weeksOf(s, st.v))}${xw ? ` (${plusWeeks(xw)} на доп. услуги)` : ''}${extraTail}`;
       sec.querySelector('[data-calc-hint]').textContent = `· ${hrs(sh[0] + sh[1])}`;
       const calc = calcHTML(s, st.v);
       sec.querySelector('[data-calc-body]').innerHTML = calc.body;
@@ -601,7 +629,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     const lines = [];
     c.parts.forEach(p => {
       lines.push(`<li><span>${esc(p.s.title)}</span><span>${rub(p.s.price)}</span></li>`);
-      if (p.picked.length) lines.push(`<li><span>Доп. услуги к ${p.s.id === 'brand' ? 'брендингу' : 'сайту'} · ${p.picked.length}</span><span>+${rub(p.xp)}</span></li>`);
+      if (p.picked.length) lines.push(`<li><span>Доп. услуги к ${esc(p.s.dative || 'сайту')} · ${p.picked.length}</span><span>+${rub(p.xp)}</span></li>`);
     });
     if (c.both) lines.push(`<li class="disc"><span>Скидка за комплекс</span><span>−${rub(c.disc)}</span></li>`);
     if (!c.parts.length) lines.push('<li><span>Ничего не выбрано</span><span>—</span></li>');
@@ -617,7 +645,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
     document.querySelector('[data-team]').textContent = teamText;
     document.querySelector('[data-final-meta]').textContent = c.parts.length
       ? `${hoursWord(totalH)} работы${sameRate ? ' по ставке ' + rub(RATES.d) + '/ч' : ''}. Срок ${weeksText}. Команда: ${teamText}.`
-      : 'Включите брендинг или сайт, чтобы собрать смету.';
+      : 'Включите хотя бы один блок выше, чтобы собрать смету.';
 
     let n = 0;
     const cards = [];
@@ -699,7 +727,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02
   });
   document.addEventListener('click', e => {
     if (e.target.closest('[data-copy]')) copy(buildText(), '[data-status]', 'Скопировано. Перешлите текст в Telegram или на почту.');
-    else if (e.target.closest('[data-reset]')) { state = fresh(); update(true); save(); status('[data-status]', 'Доп. услуги убраны, в смете базовый состав.'); }
+    else if (e.target.closest('[data-reset]')) { state = fresh(); update(true); save(); status('[data-status]', 'Возвращён базовый состав всех трёх блоков без доп. услуг.'); }
     else if (e.target.closest('[data-copy-mail]')) copy(document.getElementById('mail').textContent, '[data-mail-status]', 'Почта скопирована.');
   });
 
